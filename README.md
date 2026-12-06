@@ -48,7 +48,7 @@ This project was developed collaboratively by:
 - Worked on the application layout and user experience.
 - Integrated the front-end with the back-end services.
 
-**Hasna – Back-End Developer**
+**Hasna ELbahraoui – Back-End Developer**
 - Developed the server-side application using Node.js.
 - Implemented the back-end logic.
 - Worked on handling application requests and data processing.
