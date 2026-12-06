@@ -1,0 +1,49 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <h2>User Profile</h2>
+  </div>
+
+  <div class="profile-details">
+    <div class="profile-image">
+
+      <img
+        src="https://excelelectricalinfra.com/wp-content/uploads/2022/04/team-1.png"
+        alt="User Image"
+      />
+    </div>
+
+    <div class="profile-info">
+      <h3>{{ user.firstname }} {{ user.lastname }}</h3>
+      <p>Birthday: {{ user.birthday | date }}</p>
+      <p>City: {{ user.city }}</p>
+      <p>Phone Number: {{ user.phone }}</p>
+      <p>Email: {{ user.email }}</p>
+      <button (click)="editProfile()">Edit Profile</button>
+    </div>
+  </div>
+
+  <div *ngIf="isEditing" class="edit-profile">
+    <h3>Edit Profile</h3>
+    <form (submit)="saveProfile()">
+      <label>First Name</label>
+      <input type="text" [(ngModel)]="user.firstname" value="user.firstname" name="firstname" />
+
+      <label>Last Name</label>
+      <input type="text" [(ngModel)]="user.lastname" value="user.lastname" name="lastname" />
+
+      <label>Birthday</label>
+      <input type="date" [(ngModel)]="user.birthday" value="user.birthday" name="birthday" />
+
+      <label>City</label>
+      <input type="text" [(ngModel)]="user.city" value="user.city" name="city" />
+
+      <label>Phone Number</label>
+      <input type="Number" [(ngModel)]="user.phone" value="user.phone" name="phone" />
+
+      <label>Email</label>
+      <input type="email" [(ngModel)]="user.email" value="user.email" name="email" />
+
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</div>

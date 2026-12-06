@@ -1,0 +1,231 @@
+/*.profile-container {
+  width: 60%;
+  margin: 30px auto;
+  padding: 40px;
+  border-radius: 10px;
+  background: linear-gradient(to right, #6a11cb, #2575fc); 
+  color: white;
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.profile-header h2 {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.profile-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-image img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.profile-info {
+  flex: 1;
+  padding: 0 20px;
+}
+
+.profile-info h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #f0f0f0;
+}
+
+.profile-info p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+button {
+  background-color: #2575fc; 
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background-color: #6a11cb; 
+  transform: scale(1.05);
+}
+
+.edit-profile {
+  margin-top: 40px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.edit-profile h3 {
+  color: #2575fc;
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.edit-profile input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  background-color: #f9f9f9;
+}
+
+.edit-profile input:focus {
+  border-color: #2575fc;
+  outline: none;
+  background-color: #e0f0ff;
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    width: 90%;
+    padding: 20px;
+  }
+
+  .profile-details {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-info {
+    padding: 0;
+    margin-top: 20px;
+  }
+
+  .edit-profile {
+    padding: 20px;
+  }
+}
+
+
+*/
+
+.profile-container {
+    width: 80%;
+    margin: 20px auto;
+    padding: 30px;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .profile-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .profile-header h2 {
+    font-size: 2rem;
+    color: #4e4e4e;
+    font-weight: bold;
+  }
+  
+  .profile-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+  
+  .profile-image img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #7a4bb5; /* Purple border */
+  }
+  
+  .profile-info {
+    flex: 1;
+    padding: 0 20px;
+  }
+  
+  .profile-info h3 {
+    font-size: 1.8rem;
+    color: #3b3b3b;
+    font-weight: bold;
+  }
+  
+  .profile-info p {
+    font-size: 1rem;
+    color: #555;
+  }
+  
+  button {
+    background-color: #7a4bb5; /* Purple background */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #5b3584; /* Darker purple on hover */
+  }
+  
+  .edit-profile {
+    margin-top: 20px;
+    background-color: #e9e9f0; /* Light purple background */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .edit-profile h3 {
+    font-size: 1.6rem;
+    color: #4e4e4e;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .edit-profile input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    background-color: white;
+    font-size: 1rem;
+  }
+  
+  .edit-profile input:focus {
+    border-color: #7a4bb5; /* Purple border when focused */
+    outline: none;
+  }
+  
+  .edit-profile button {
+    background-color: #4e79ff; /* Blue background */
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .edit-profile button:hover {
+    background-color: #3973d3; /* Darker blue on hover */
+  }
+  

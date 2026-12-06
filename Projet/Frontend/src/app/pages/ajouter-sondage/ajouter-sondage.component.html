@@ -1,0 +1,165 @@
+<div class="preloader">
+    <div class="lds-ripple">
+      <div class="lds-pos"></div>
+      <div class="lds-pos"></div>
+    </div>
+  </div>
+  
+  <div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+    data-sidebar-position="fixed" data-header-position="fixed" data-boxed-layout="full">
+  
+  
+    <app-topbaradmin></app-topbaradmin>
+  
+    <app-sidebaradmin></app-sidebaradmin>
+  
+    <div class="page-wrapper">
+  
+      <div class="page-breadcrumb">
+        <div class="row">
+          <div class="col-7 align-self-center">
+            <h4 class="page-title text-truncate text-dark font-weight-medium mb-1">Basic Initialisation</h4>
+            <div class="d-flex align-items-center">
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb m-0 p-0">
+                  <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+                  <li class="breadcrumb-item text-muted active" aria-current="page">Library</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container-fluid">
+  
+        <div class="container-fluid mt-5">
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                  <h4>Créer un Sondage</h4>
+                </div>
+                <div class="card-body">
+                  <form id="pollForm" (ngSubmit)="onSubmit()" #sondageForm="ngForm">
+                    <!-- Titre du sondage -->
+                    <div class="form-group">
+                      <label for="pollTitle">Titre du sondage</label>
+                      <input type="text" id="sondageName" [(ngModel)]="sondage.name" name="name" class="form-control"
+                        required>
+                    </div>
+                    <div class="form-group">
+                      <label for="pollTitle">Date limite </label>
+                      <input type="date" id="sondageDate" [(ngModel)]="sondage.datelimite" name="date" class="form-control"
+                        required>
+                    </div>
+  
+                    <!-- Description -->
+                    <div class="form-group mt-3">
+                      <label for="pollDescription">Description</label>
+                      <textarea id="sondageDescription" [(ngModel)]="sondage.description" name="description"
+                        class="form-control" rows="4" required></textarea>
+                    </div>
+  
+  
+                    <!-- Options -->
+                    <div *ngFor="let option of sondage.options; let i = index; trackBy: trackByIndex" class="mb-3">
+                      <label [for]="'option' + i" class="form-label">Option {{ i + 1 }}</label>
+                      <div class="d-flex justify-content-between">
+                        <input
+                          type="text"
+                          name="option{{i}}"
+                          class="form-control"
+                          [(ngModel)]="sondage.options[i]"
+                          placeholder="Entrez l'option"
+                          required
+                        >
+                        <button type="button" class="btn btn-danger btn-sm" (click)="removeOption(i)">X</button>
+                      </div>
+                    </div>
+  
+                    
+  
+                    <!-- Bouton pour ajouter une option -->
+                    <div class="d-flex justify-content-between">
+                      <button type="button" class="btn btn-secondary" (click)="addOption()">Ajouter une option</button>
+                    </div>
+  
+                    <!-- Bouton de soumission -->
+                    <div class="d-grid gap-2 mt-4">
+                      <button type="submit" class="btn btn-primary py-2"
+                        [disabled]="!sondageForm.form.valid || sondage.options.length < 2">Créer le Sondage</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+  <!-- Bootstrap tether Core JavaScript -->
+  <script src="../assets/libs/popper.js/dist/umd/popper.min.js"></script>
+  <script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- apps -->
+  <!-- apps -->
+  <script src="../dist/js/app-style-switcher.js"></script>
+  <script src="../dist/js/feather.min.js"></script>
+  <!-- slimscrollbar scrollbar JavaScript -->
+  <script src="../assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>
+  <script src="../assets/extra-libs/sparkline/sparkline.js"></script>
+  <!--Wave Effects -->
+  <!-- themejs -->
+  <!--Menu sidebar -->
+  <script src="../dist/js/sidebarmenu.js"></script>
+  <!--Custom JavaScript -->
+  <script src="../dist/js/custom.min.js"></script>
+  <!--This page plugins -->
+  <script src="../assets/extra-libs/datatables.net/js/jquery.dataTables.min.js"></script>
+  <script src="../assets/extra-libs/datatables.net-bs4/js/dataTables.responsive.min.js"></script>
+  <script src="../dist/js/pages/datatable/datatable-basic.init.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const optionsContainer = document.getElementById('optionsContainer');
+      const addOptionButton = document.getElementById('addOption');
+  
+      // Fonction pour ajouter une nouvelle option
+      addOptionButton.addEventListener('click', function () {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'input-group mb-2';
+  
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'form-control option-input';
+        input.placeholder = `Option ${optionsContainer.children.length + 1}`;
+        input.required = true;
+  
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'btn btn-danger btn-sm remove-option';
+        removeButton.textContent = 'X';
+  
+        // Supprimer l'option quand on clique sur le bouton "X"
+        removeButton.addEventListener('click', function () {
+          optionsContainer.removeChild(optionDiv);
+        });
+  
+        optionDiv.appendChild(input);
+        optionDiv.appendChild(removeButton);
+        optionsContainer.appendChild(optionDiv);
+      });
+  
+      // Ajouter un gestionnaire d'événement pour les boutons "X" existants
+      optionsContainer.addEventListener('click', function (e) {
+        if (e.target && e.target.classList.contains('remove-option')) {
+          const optionDiv = e.target.parentElement;
+          optionsContainer.removeChild(optionDiv);
+        }
+      });
+    });
+  
+  </script>
+  

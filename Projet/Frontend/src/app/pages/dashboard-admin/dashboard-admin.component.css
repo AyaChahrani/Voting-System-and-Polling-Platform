@@ -1,0 +1,5 @@
+.chart-container {
+    max-width: 200px; /* Largeur maximale du graphique */
+    max-height: 200px; /* Hauteur maximale du graphique */
+    margin: 0 auto; /* Centrer le graphique */
+  }

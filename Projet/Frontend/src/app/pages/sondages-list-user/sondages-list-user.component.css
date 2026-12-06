@@ -1,0 +1,173 @@
+body{  background-image: url(../dashboard/assets_user/images/about-bg.jpg);
+  /* width: 1000px;
+  height: 1132px; */
+  /* content: '';
+  position: absolute; */
+  background-repeat: no-repeat;
+  /* right: 0;
+  top: 50%; */
+  /* transform: translateY(-50%);
+  z-index: 0; */
+}
+
+/* Style du container principal */
+/* .container {
+  max-width: 1200px;
+  margin-top: 50px;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+} */
+
+/* Liste des sondages - Cards */
+.card {
+  border-radius: 15px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: none;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: linear-gradient(145deg, #ffffff, #d4e6f8);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  text-transform: capitalize;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  color: #555;
+  font-size: 1rem;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #00c6ff, #0072ff, #5200b7);
+  border-color: #0062cc;
+  font-weight: 600;
+  border-radius: 25px;
+  padding: 12px 24px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  background-color: #005cbf;
+  border-color: #004085;
+}
+
+.btn-primary:focus {
+  box-shadow: 0 0 0 0.2rem rgba(38, 143, 255, 0.5);
+}
+
+/* Modal */
+.modal-content {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, #f9f9f9, #f1f1f1);
+}
+
+.modal-header {
+  background-color: #0056b3;
+  color: #fff;
+  border-radius: 15px 15px 0 0;
+  border-bottom: 1px solid #004085;
+  padding: 20px;
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: capitalize;
+}
+
+.modal-body {
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.form-check-input {
+  border-radius: 50%;
+  transition: border-color 0.3s ease;
+}
+
+.form-check-input:checked {
+  border-color: #0056b3;
+  background-color: #0056b3;
+}
+
+.form-check-label {
+  font-weight: 500;
+  color: #333;
+  margin-left: 10px;
+  font-size: 1.1rem;
+}
+
+.form-check {
+  margin-bottom: 15px;
+}
+
+/* Boutons */
+.btn-success {
+  background-color: #28a745;
+  border-color: #218838;
+  border-radius: 25px;
+  padding: 12px 24px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.btn-success:focus {
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.5);
+}
+
+/* Responsivité */
+@media (max-width: 767px) {
+  .container {
+    padding: 20px;
+    margin-top: 20px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .modal-dialog {
+    max-width: 80%;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .btn-primary,
+  .btn-success {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .form-check-input,
+  .form-check-label {
+    font-size: 1rem;
+  }
+}

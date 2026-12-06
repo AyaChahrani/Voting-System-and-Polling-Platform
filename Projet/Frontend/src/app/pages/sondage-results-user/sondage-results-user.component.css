@@ -1,0 +1,279 @@
+
+.sondage-container {
+  display: grid;
+  gap: 15px;
+  padding: 15px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Carte de sondage */
+.sondage-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+/* Titre */
+.sondage-card h2 {
+  margin-top: 0;
+  font-size: 30px;
+  color: #333;
+  background: linear-gradient(90deg, #1f0a79, #2575fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Description */
+.sondage-card .description {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+/* Métadonnées (dates et statut) */
+.sondage-card .metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.sondage-card .metadata p {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Badge de statut */
+.statut-badge {
+  padding: 3px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  background-color: #6a11cb;
+  color: white;
+}
+
+.statut-badge.en-cours {
+  background-color: #2575fc;
+}
+
+.statut-badge.termine {
+  background-color: #ff416c;
+}
+
+/* Grille des options */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+/* Carte d'option */
+.option-card {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Nom de l'option */
+.option-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #444;
+  margin-bottom: 8px;
+}
+
+/* Cercle de progression */
+.progress-circle {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 8px;
+}
+
+/* Cercle de fond (arrière-plan) */
+.progress-background {
+  fill: none;
+  stroke: #e0e0e0;
+  stroke-width: 6;
+}
+
+/* Cercle de remplissage (progression) */
+.progress-fill {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dasharray 0.5s ease, stroke 0.5s ease;
+}
+
+/* Texte du nombre de votes */
+.vote-count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  color: #333;
+  text-align: center;
+}
+
+/* Total des votes */
+.total-votes {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* Aucun résultat */
+.no-results {
+  text-align: center;
+  font-size: 16px;
+  color: #888;
+  margin-top: 30px;
+}
+/* Conteneur principal des filtres */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Style pour les champs de saisie */
+.filters input[type="text"],
+.filters input[type="date"],
+.filters select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  color: #333;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  flex: 1 1 200px; /* Permet aux éléments de s'adapter à la largeur disponible */
+}
+
+.filters input[type="text"]:focus,
+.filters input[type="date"]:focus,
+.filters select:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Style pour le menu déroulant */
+.filters select {
+  appearance: none; /* Supprime le style par défaut du navigateur */
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23333' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px;
+  padding-right: 30px;
+}
+
+/* Style pour le bouton de recherche (optionnel) */
+.filters button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filters button:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters input[type="text"],
+  .filters input[type="date"],
+  .filters select {
+    width: 100%;
+    flex: 1 1 auto;
+  }
+}
+
+/* Conteneur du cercle de progression */
+.progress-circle-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+/* Cercle de fond */
+.progress-background {
+  fill: none;
+  stroke: #e0e0e0;
+  stroke-width: 10;
+}
+
+/* Segments du cercle */
+.progress-segment {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.5s ease;
+}
+
+/* Texte au centre du cercle */
+.total-votes-text {
+  font-size: 16px;
+  font-weight: bold;
+  fill: #333;
+}
+
+/* Légende des options */
+.options-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.legend-text {
+  font-size: 14px;
+  color: #555;
+}
+
+.chart-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 20px auto;
+}

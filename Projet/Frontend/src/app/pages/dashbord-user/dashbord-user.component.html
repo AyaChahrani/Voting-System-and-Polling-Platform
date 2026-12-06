@@ -1,0 +1,318 @@
+<body>
+  <!-- ***** Preloader Start ***** -->
+  <!-- <div id="js-preloader" class="js-preloader">
+      <div class="preloader-inner">
+        <span class="dot"></span>
+        <div class="dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div> -->
+  <!-- ***** Preloader End ***** -->
+
+  <!-- ***** Header Area Start ***** -->
+<app-navbaruser></app-navbaruser>
+  <!-- ***** Header Area End ***** -->
+  <div class="main-banner wow fadeIn" id="top" data-wow-duration="1s" data-wow-delay="0.5s">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="row">
+            <div class="col-lg-6 align-self-center">
+              <div class="left-content show-up header-text wow fadeInLeft" data-wow-duration="1s" data-wow-delay="1s">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <h1>Welcom {{ firstname }} {{ lastname }}</h1>
+                    <h2>Welcome to your Dashboard!
+                    </h2>
+                    <p>Its' Your Time</p>
+                  </div>
+                  <div class="col-lg-12">
+                    <div class="white-button first-button scroll-to-section">
+                      <a routerLink="/sondagelist">Vote now! </a>
+                    </div>
+                    <div class="white-button scroll-to-section">
+                      <a routerLink="/createsondage">Create sondage
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="right-image wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
+                <img src="assets_user/images/slider-dec.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="services" class="services section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="section-heading wow fadeInDown" data-wow-duration="1s" data-wow-delay="0.5s">
+            <h4>
+              Here You can find <em>Created Sondages!</em> Let's go to vote!
+            </h4>
+            <img src="assets_user/images/heading-line-dec.png" alt="" />
+            <p>
+              Note that you can choice one choice in every sondage, and you
+              can't vote on your own sondage once you create it!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div *ngFor="let sondage of sondages" class="col-lg-3">
+          <div class="service-item first-service">
+
+            <div class="icon"></div>
+            <span class="badge float-end"
+              [ngClass]="{ 'bg-success': !sondage.isExpired, 'bg-danger': sondage.isExpired }">
+              {{ sondage.isExpired ? 'Expiré' : 'Actif' }}
+            </span>
+            <!-- Here we can display created sondage  -->
+            <h4>{{ sondage.titre }}</h4>
+            <p>
+              {{ sondage.description }}
+            </p>
+            <div class="text-button">
+              <a routerLink="/sondagelist">Vote Now <i class="fa fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+  <div id="about" class="about-us section">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-6 align-self-center">
+          <div class="section-heading">
+            <h4>About <em>What We Do</em> &amp; Who We Are</h4>
+            <img src="assets_user/images/heading-line-dec.png" alt="">
+            <h6>
+              Welcome to our platform, where your voice matters.
+              Discover current polls and contribute to shaping the future.
+            </h6>
+          </div>
+          <div class="row">
+            <!-- Benefit 1: Easy to Use -->
+            <div class="col-lg-6">
+              <div class="box-item">
+                <h4><a href="#">Easy to Use</a></h4>
+                <p>Participate in polls with just a few clicks, no complications.</p>
+              </div>
+            </div>
+            <!-- Benefit 2: Transparency -->
+            <div class="col-lg-6">
+              <div class="box-item">
+                <h4><a href="#">Transparency</a></h4>
+                <p>Clear and accessible results for everyone.</p>
+              </div>
+            </div>
+            <!-- Benefit 3: Engaged Community -->
+            <div class="col-lg-6">
+              <div class="box-item">
+                <h4><a href="#">Engaged Community</a></h4>
+                <p>Join an active community and make your voice heard.</p>
+              </div>
+            </div>
+            <!-- Benefit 4: Real Impact -->
+            <div class="col-lg-6">
+              <div class="box-item">
+                <h4><a href="#">Real Impact</a></h4>
+                <p>Your opinions influence decisions and drive change.</p>
+              </div>
+            </div>
+            <div class="col-lg-12">
+              <h6>
+                We are a team passionate about democracy and civic engagement. Our mission is to provide a platform
+                where everyone can express their opinions freely and transparently. Join us today and be part of the
+                change!
+              </h6>
+              <div class="gradient-button">
+                <a routerLink="/signup">Join Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="right-image">
+            <img src="assets_user/images/about-right-dec.png" alt="About Us">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="how-it-works" class="pricing-tables">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="section-heading">
+            <h4>Discover How to Use Our Site in <em>3 Simple Steps</em></h4>
+            <img src="assets_user/images/heading-line-dec.png" alt="">
+            <p>Join our community and start participating today!</p>
+          </div>
+        </div>
+
+        <!-- Step 1: Create an Account -->
+        <div class="col-lg-4">
+          <div class="pricing-item-regular">
+            <span class="price">1</span>
+            <h4>Create an Account</h4>
+            <div class="icon">
+              <img src="assets_user/images/pricing-table-01.png" alt="">
+            </div>
+            <ul>
+              <li>Sign up in less than 2 minutes.</li>
+              <li>Access all available polls.</li>
+              <li class="non-function">Free and no commitment.</li>
+            </ul>
+            <div class="border-button">
+              <a routerLink="/signup">Sign Up Now</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Participate in Polls -->
+        <div class="col-lg-4">
+          <div class="pricing-item-pro">
+            <span class="price">2</span>
+            <h4>Participate in Polls</h4>
+            <div class="icon">
+              <img src="assets_user/images/pricing-table-01.png" alt="">
+            </div>
+            <ul>
+              <li>Explore active polls.</li>
+              <li>Share your opinion in just a few clicks.</li>
+              <li>Earn points for each participation.</li>
+            </ul>
+            <div class="border-button">
+              <a routerLink="sondagelist">View Polls</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Follow the Results -->
+        <div class="col-lg-4">
+          <div class="pricing-item-regular">
+            <span class="price">3</span>
+            <h4>Follow the Results</h4>
+            <div class="icon">
+              <img src="assets_user/images/pricing-table-01.png" alt="">
+            </div>
+            <ul>
+              <li>Check results in real-time.</li>
+              <li>Discover trends and opinions.</li>
+              <li>Share results with your friends.</li>
+            </ul>
+            <div class="border-button">
+              <a routerLink="/results">View Results</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer id="newsletter">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+          <div class="section-heading">
+            <h4>Subscribe to Our Newsletter</h4>
+            <h6> Stay updated with the latest polls, results, and news. Join our community today!</h6>
+          </div>
+        </div>
+
+      </div>
+      <div class="row footer-content">
+        <!-- Contact Us Section -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <h4>Contact Us</h4>
+            <p><i class="fa fa-map-marker"></i> Casablanca, Morocco</p>
+            <p><i class="fa fa-phone"></i> <a href="#">+212 60180-64</a></p>
+            <p><i class="fa fa-envelope"></i> <a href="#">contactvotesondage.com</a></p>
+          </div>
+        </div>
+
+        <!-- Quick Links Section -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a routerLink="/">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Polls</a></li>
+              <li><a routerLink="/results">Results</a></li>
+              <!-- <li><a href="#">Contact</a></li> -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Social Media Section -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <h4>Follow Us</h4>
+            <div class="social-links">
+              <a href="#"><i class="fa fa-facebook"></i></a>
+              <a href="#"><i class="fa fa-twitter"></i></a>
+              <a href="#"><i class="fa fa-instagram"></i></a>
+              <a href="#"><i class="fa fa-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Us Section -->
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-widget">
+            <h4>About Our Company</h4>
+            <div class="logo">
+              <img src="./assets_user/images/logo.png" alt="Vote Sondage Logo" />
+            </div>
+            <p>We are a platform dedicated to empowering voices through polls and surveys. Join us to make a difference!
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="copyright-text">
+            <p>
+              Copyright © 2025 Vote Sondage.
+              <br />Design: Aya Chahrani - Hasna Elbahraoui
+            </p>
+            <p>
+              <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets_user/vendor/jquery/jquery.min.js"></script>
+  <script src="assets_user/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets_user/js/owl-carousel.js"></script>
+  <script src="assets_user/js/animation.js"></script>
+  <script src="assets_user/js/imagesloaded.js"></script>
+  <script src="assets_user/js/popup.js"></script>
+  <script src="assets_user/js/custom.js"></script>
+</body>

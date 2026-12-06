@@ -1,0 +1,107 @@
+ <!-- <div class="preloader">
+        <div class="lds-ripple">
+            <div class="lds-pos"></div>
+            <div class="lds-pos"></div>
+        </div>
+    </div> -->
+    <!-- ============================================================== -->
+    <!-- Main wrapper - style you can find in pages.scss -->
+    <!-- ============================================================== -->
+    <div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed" data-boxed-layout="full">
+      <!-- ============================================================== -->
+      <!-- Topbar header - style you can find in pages.scss -->
+      <!-- ============================================================== -->
+<app-topbaradmin></app-topbaradmin>
+      <!-- ============================================================== -->
+      <!-- End Topbar header -->
+      <!-- ============================================================== -->
+      <!-- ============================================================== -->
+      <!-- Left Sidebar - style you can find in sidebar.scss  -->
+      <!-- ============================================================== -->
+      <app-sidebaradmin></app-sidebaradmin>
+      <!-- ============================================================== -->
+      <!-- End Left Sidebar - style you can find in sidebar.scss  -->
+      <!-- ============================================================== -->
+      <!-- ============================================================== -->
+      <!-- Page wrapper  -->
+      <!-- ============================================================== -->
+      <div class="page-wrapper">
+          <!-- ============================================================== -->
+          <!-- Bread crumb and right sidebar toggle -->
+          <!-- ============================================================== -->
+          <div class="page-breadcrumb">
+              <div class="row">
+                  <div class="col-7 align-self-center">
+                      <h4 class="page-title text-truncate text-dark font-weight-medium mb-1">Basic Initialisation</h4>
+                      <div class="d-flex align-items-center">
+                          <nav aria-label="breadcrumb">
+                              <ol class="breadcrumb m-0 p-0">
+                                  <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+                                  <li class="breadcrumb-item text-muted active" aria-current="page">Library</li>
+                              </ol>
+                          </nav>
+                      </div>
+                  </div>
+                 
+              </div>
+          </div>
+          <!-- ============================================================== -->
+          <!-- End Bread crumb and right sidebar toggle -->
+          <!-- ============================================================== -->
+          <!-- ============================================================== -->
+          <!-- Container fluid  -->
+          <!-- ============================================================== -->
+          <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Liste des utilisateurs</h4>
+                            <div class="table-responsive">
+                                <table id="zero_config" class="table border table-striped table-bordered text-nowrap">
+                                    <thead>
+                                        <tr>
+                                            <th>Id</th>
+                                            <th>Name</th>
+                                            <th>Birthday</th>
+                                            <th>Phone Number</th>
+                                            <th>City</th>
+                                            <th>Email</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Iterate through the users and display them in table rows -->
+                                        <tr *ngFor="let user of filteredUsers">
+                                            <td>{{ user.id }}</td>
+                                            <td>{{ user.firstName }} {{ user.lastName }}</td>
+                                            <td>{{ user.birthday | date:'dd/MM/yyyy' }}</td>
+                                            <td>{{ user.phoneNumber }}</td>
+                                            <td>{{ user.city }}</td>
+                                            <td>{{ user.email }}</td>
+                                            <td>
+                                                <span *ngIf="user.isAdmin=== 1; else userTemplate">Admin</span>
+                                                <ng-template #userTemplate>
+                                                  User
+                                                </ng-template>
+                                              </td>                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+          <!-- ============================================================== -->
+          <!-- End Container fluid  -->
+          <!-- ============================================================== -->
+          <!-- ============================================================== -->
+
+      </div>
+      <!-- ============================================================== -->
+      <!-- End Page wrapper  -->
+      <!-- ============================================================== -->
+  </div>
+ 

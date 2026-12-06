@@ -1,0 +1,42 @@
+<div class="filters">
+  <input type="text" [(ngModel)]="searchText" placeholder="Rechercher par titre..." (input)="filterSondages()">
+  
+  <select [(ngModel)]="selectedStatut" (change)="filterSondages()">
+    <option value="">All statuses</option>
+    <option value="En cours">In progress</option>
+    <option value="Terminé">Completed</option>
+  </select>
+</div>
+
+
+<div *ngIf="filteredSondages.length > 0; else noResults" class="sondage-container">
+  <div *ngFor="let sondage of filteredSondages" class="sondage-card">
+    <strong><h2>{{ sondage.titre }}</h2></strong>
+    <p class="description">{{ sondage.description }}</p>
+    <div class="metadata">
+      <p><strong>Creation date :</strong> {{ sondage.createdAt | date:'dd/MM/yyyy' }}</p>
+      <p><strong>End date :</strong> {{ sondage.dateEnd | date:'dd/MM/yyyy' }}</p>
+      <p><strong>Status :</strong> <span class="statut-badge" [ngClass]="{'en-cours': getStatut(sondage.dateEnd) === 'En cours', 'termine': getStatut(sondage.dateEnd) === 'Terminé'}">{{ getStatut(sondage.dateEnd) }}</span></p>
+    </div>
+
+    <h3>Options and votes :</h3>
+    <div class="chart-container">
+      <app-pie-chart [data]="getChartData(sondage)"></app-pie-chart>
+    </div>
+
+        <!-- Légende des options -->
+        <div class="options-legend">
+          <div *ngFor="let option of sondage.options; let i = index" class="legend-item">
+            <!-- <span class="legend-color" [style.backgroundColor]="getOptionColor(i)"></span> -->
+            <span class="legend-text">{{ option.option_name }} ({{ option.vote_count }} votes, {{ getPercentage(option.vote_count, sondage.totalVotes) }}%)</span>
+          </div>
+        </div>
+  </div>
+</div>
+
+
+
+
+<ng-template #noResults>
+  <p class="no-results">No survey results available at the moment.</p>
+</ng-template>

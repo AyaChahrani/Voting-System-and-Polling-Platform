@@ -1,0 +1,225 @@
+
+    <!-- ============================================================== -->
+    <!-- Preloader - style you can find in spinners.css -->
+    <!-- ============================================================== -->
+    <!-- ============================================================== -->
+    <!-- Main wrapper - style you can find in pages.scss -->
+    <!-- ============================================================== -->
+    <div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed" data-boxed-layout="full">
+      <!-- ============================================================== -->
+      <!-- Topbar header - style you can find in pages.scss -->
+      <!-- ============================================================== -->
+
+   <app-topbaradmin></app-topbaradmin>
+      <!-- ============================================================== -->
+      <!-- End Topbar header -->
+      <!-- ============================================================== -->
+<app-sidebaradmin></app-sidebaradmin>
+      <!-- ============================================================== -->
+      <!-- Page wrapper  -->
+      <!-- ============================================================== -->
+      <div class="page-wrapper">
+<!-- Filtres par statut -->
+<div class="mb-3">
+  <button
+    class="btn btn-outline-secondary me-2"
+    [ngClass]="{ 'active': filterStatus === 'all' }"
+    (click)="setFilterStatus('all')"
+  >
+    Tous
+  </button>
+  <button
+    class="btn btn-outline-success me-2"
+    [ngClass]="{ 'active': filterStatus === 'active' }"
+    (click)="setFilterStatus('active')"
+  >
+    Actifs
+  </button>
+  <button
+    class="btn btn-outline-danger"
+    [ngClass]="{ 'active': filterStatus === 'expired' }"
+    (click)="setFilterStatus('expired')"
+  >
+    Expirés
+  </button>
+</div>
+          <!-- ============================================================== -->
+          <!-- Bread crumb and right sidebar toggle -->
+          <div class="container-fluid mt-5">
+           <!-- Liste des sondages -->
+<!-- Liste des sondages -->
+<div class="row" id="pollsContainer">
+  <div class="col-md-4" *ngFor="let sondage of filteredSondages ">
+    <div class="card shadow cursor-pointer hover-effect" (click)="viewSondage(sondage)" data-bs-toggle="modal" data-bs-target="#Modal" >     
+       <div class="card-header bg-primary text-white">
+
+        <span class="badge float-end" [ngClass]="{ 'bg-success': !sondage.isExpired, 'bg-danger': sondage.isExpired }">
+          {{ sondage.isExpired ? 'Expiré' : 'Actif' }}
+        </span>
+        
+
+        <h5 class="card-title mb-0">{{ sondage.titre }}</h5>
+      </div>
+      <div class="card-body">
+        {{ sondage.description }}
+        <ul class="list-group list-group-flush mt-3">
+          <li *ngFor="let option of sondage.options" class="list-group-item">
+            {{ option.option_name }}: {{ option.vote_count }} votes
+          </li>
+        </ul>
+        <!-- <div class="card-footer">
+          <button class="btn btn-info w-100" (click)="viewSondage(sondage)" data-bs-toggle="modal" data-bs-target="#Modal">
+            Détails
+          </button>
+        </div> -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+          </div>
+
+
+              <!-- ============================================================== -->
+              <!-- End PAge Content -->
+              <!-- ============================================================== -->
+          </div>
+
+
+
+
+          <!-- Modal -->
+<div class="modal fade" id="Modal" tabindex="-1" aria-labelledby="voteModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="voteModalLabel">{{ currentSondage?.titre }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>{{ currentSondage?.description }}</p>
+        <div *ngFor="let option of currentSondage?.options">
+          <h6>{{ option.option_name }}</h6>
+          <span class="badge bg-info text-dark">Votes: {{ option.vote_count || 0 }}</span>
+          <ul class="list-group mt-2">
+            <li class="list-group-item" *ngIf="option.voted_users.length === 0">
+              Aucun utilisateur n'a voté pour cette option.
+            </li>
+            <li class="list-group-item" *ngFor="let user of option.voted_users">
+              {{ user }}
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" aria-label="Close">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+          <!-- ============================================================== -->
+          <!-- End Container fluid  -->
+          <!-- ============================================================== -->
+          <!-- ============================================================== -->
+          <!-- footer -->
+          <!-- ============================================================== -->
+          <footer class="footer text-center text-muted">
+              All Rights Reserved by Freedash. Designed and Developed by <a
+                  href="https://adminmart.com/">Adminmart</a>.
+          </footer>
+          <!-- ============================================================== -->
+          <!-- End footer -->
+          <!-- ============================================================== -->
+      <!-- ============================================================== -->
+      <!-- End Page wrapper  -->
+      <!-- ============================================================== -->
+  <!-- ============================================================== -->
+  <!-- End Wrapper -->
+  <!-- ============================================================== -->
+  <!-- End Wrapper -->
+  <!-- ============================================================== -->
+  <!-- All Jquery -->
+  <!-- ============================================================== -->
+  <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+  <!-- Bootstrap tether Core JavaScript -->
+  <script src="../assets/libs/popper.js/dist/umd/popper.min.js"></script>
+  <script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- apps -->
+  <!-- apps -->
+  <script src="../dist/js/app-style-switcher.js"></script>
+  <script src="../dist/js/feather.min.js"></script>
+  <!-- slimscrollbar scrollbar JavaScript -->
+  <script src="../assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>
+  <script src="../assets/extra-libs/sparkline/sparkline.js"></script>
+  <!--Wave Effects -->
+  <!-- themejs -->
+  <!--Menu sidebar -->
+  <script src="../dist/js/sidebarmenu.js"></script>
+  <!--Custom JavaScript -->
+  <script src="../dist/js/custom.min.js"></script>
+  <!--This page plugins -->
+  <script src="../assets/extra-libs/datatables.net/js/jquery.dataTables.min.js"></script>
+  <script src="../assets/extra-libs/datatables.net-bs4/js/dataTables.responsive.min.js"></script>
+  <script src="../dist/js/pages/datatable/datatable-basic.init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/progressbar.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function () {
+  // Créer une barre de progression pour l'option 1 (45%)
+  var bar1 = new ProgressBar.Circle('#progress1', {
+      color: '#4e73df',
+      strokeWidth: 10,
+      trailWidth: 1,
+      text: {
+          value: '45%',
+          style: {
+              color: '#4e73df',
+              position: 'absolute',
+              left: '50%',
+              top: '50%',
+              fontSize: '16px',
+              transform: 'translate(-50%, -50%)'
+          }
+      },
+      from: { color: '#f00', width: 1 },
+      to: { color: '#4e73df', width: 10 },
+      step: function(state, circle) {
+          circle.path.setAttribute('stroke', state.color);
+          circle.path.setAttribute('stroke-width', state.width);
+          circle.text.style.color = state.color;
+      }
+  });
+  bar1.animate(0.45);  // 45% des votes
+
+  // Fonction pour le compte à rebours
+  function startCountdown(elementId, deadline) {
+      var countdownElement = document.getElementById(elementId);
+
+      // Mettre à jour le compte à rebours toutes les secondes
+      var timer = setInterval(function() {
+          var now = new Date().getTime();
+          var distance = deadline - now;
+
+          // Calcul des jours, heures, minutes et secondes
+          var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          // Afficher le compte à rebours
+          countdownElement.innerHTML = days + "j " + hours + "h " + minutes + "m " + seconds + "s ";
+
+          // Si la date limite est atteinte, arrêter le compte à rebours et afficher un message
+          if (distance < 0) {
+              clearInterval(timer);
+              countdownElement.innerHTML = "Le sondage est terminé";
+          }
+      }, 1000);
+  }
+
+  // Exemple de date limite du sondage (au format Date)
+  var deadline = new Date("2024-12-31T23:59:59").getTime();
+
+  // Démarrer le compte à rebours pour le sondage 1
+  startCountdown('countdown1', deadline);
+});
+</script>

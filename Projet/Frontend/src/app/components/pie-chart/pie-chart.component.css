@@ -1,0 +1,5 @@
+.chart-container {
+    width: 100%;
+    max-width: 400px; /* Ajustez la largeur maximale selon vos besoins */
+    margin: 0 auto; /* Centrer le graphique */
+  }

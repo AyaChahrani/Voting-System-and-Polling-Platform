@@ -1,0 +1,188 @@
+<div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+  data-sidebar-position="fixed" data-header-position="fixed" data-boxed-layout="full">
+  <app-topbaradmin></app-topbaradmin>
+  <app-sidebaradmin></app-sidebaradmin>
+  <div class="page-wrapper">
+    <div class="container-fluid mt-5">
+      <!-- Liste des sondages -->
+      <div class="row" id="pollsContainer">
+        <!-- <div class="col-12"> -->
+          <h4 class="mb-4">Sondages Effectués</h4>
+          <!-- <div class="row"  *ngFor="let sondage of sondages"> -->
+            <!-- Exemple de sondage avec compte à rebours et barre de progression -->
+            <div class="col-md-4" *ngFor="let sondage of sondages">
+              <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                  <span class="badge float-end"
+                    [ngClass]="{ 'bg-success': !sondage.isExpired, 'bg-danger': sondage.isExpired }">
+                    {{ sondage.isExpired ? 'Expiré' : 'Actif' }}
+                  </span>
+                  <h5 class="card-title mb-0">{{ sondage.titre }}</h5>
+                  <p class="card-text">{{ sondage.description }}</p>
+                </div>
+                <div class="card-body">
+                  click on view more to see options
+
+                  <div id="countdown1" class="mt-4 text-center text-danger"></div>
+                </div>
+                <div class="card-footer text-center">
+                  <button class="btn btn-primary btn-sm" (click)="viewSondage(sondage)" data-bs-toggle="modal"
+                    data-bs-target="#voteModal">Voir les détails</button>
+                </div>
+             
+              </div>
+            </div>
+            <!-- Fin d'un sondage -->
+          <!-- </div> -->
+        <!-- </div> -->
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+     <!-- Modal pour les détails du sondage avec les options de vote -->
+     <div class="modal fade" id="voteModal" tabindex="-1" aria-labelledby="voteModalLabel"
+     aria-hidden="true">
+     <div class="modal-dialog">
+       <div class="modal-content">
+         <div class="modal-header">
+
+           <h5 class="modal-title" id="voteModalLabel">{{ currentSondage?.titre }}</h5>
+           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+         </div>
+         <div class="modal-body">
+           <p>{{ currentSondage?.description }}</p>
+           <form (ngSubmit)="confirmVote()">
+             <div *ngFor="let option of currentSondage?.options; let i = index">
+               <div class="form-check">
+                 <input type="radio" class="form-check-input" [id]="'option' + i"
+                   [(ngModel)]="selectedOption" [value]="option" name="voteOption" [disabled]="true">
+                 <label class="form-check-label ms-2" [for]="'option' + i" >{{ option.option_name }}</label>
+
+               </div>
+             </div>
+             <button type="submit" class="btn btn-success mt-3" >Confirm</button>
+           </form>
+         </div>
+       </div>
+     </div>
+   </div>
+  <script src="../assets/libs/jquery/dist/jquery.min.js"></script>
+  <!-- Bootstrap tether Core JavaScript -->
+  <script src="../assets/libs/popper.js/dist/umd/popper.min.js"></script>
+  <script src="../assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- apps -->
+  <!-- apps -->
+  <script src="../dist/js/app-style-switcher.js"></script>
+  <script src="../dist/js/feather.min.js"></script>
+  <!-- slimscrollbar scrollbar JavaScript -->
+  <script src="../assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>
+  <script src="../assets/extra-libs/sparkline/sparkline.js"></script>
+  <!--Wave Effects -->
+  <!-- themejs -->
+  <!--Menu sidebar -->
+  <script src="../dist/js/sidebarmenu.js"></script>
+  <!--Custom JavaScript -->
+  <script src="../dist/js/custom.min.js"></script>
+  <!--This page plugins -->
+  <script src="../assets/extra-libs/datatables.net/js/jquery.dataTables.min.js"></script>
+  <script src="../assets/extra-libs/datatables.net-bs4/js/dataTables.responsive.min.js"></script>
+  <script src="../dist/js/pages/datatable/datatable-basic.init.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/progressbar.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', function () {
+      // Créer une barre de progression pour l'option 1 (45%)
+      var bar1 = new ProgressBar.Circle('#progress1', {
+        color: '#4e73df',
+        strokeWidth: 10,
+        trailWidth: 1,
+        text: {
+          value: '45%',
+          style: {
+            color: '#4e73df',
+            position: 'absolute',
+            left: '50%',
+            top: '50%',
+            fontSize: '16px',
+            transform: 'translate(-50%, -50%)'
+          }
+        },
+        from: { color: '#f00', width: 1 },
+        to: { color: '#4e73df', width: 10 },
+        step: function (state, circle) {
+          circle.path.setAttribute('stroke', state.color);
+          circle.path.setAttribute('stroke-width', state.width);
+          circle.text.style.color = state.color;
+        }
+      });
+      bar1.animate(0.45);  // 45% des votes
+
+      // Fonction pour le compte à rebours
+      function startCountdown(elementId, deadline) {
+        var countdownElement = document.getElementById(elementId);
+
+        // Mettre à jour le compte à rebours toutes les secondes
+        var timer = setInterval(function () {
+          var now = new Date().getTime();
+          var distance = deadline - now;
+
+          // Calcul des jours, heures, minutes et secondes
+          var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+          // Afficher le compte à rebours
+          countdownElement.innerHTML = days + "j " + hours + "h " + minutes + "m " + seconds + "s ";
+
+          // Si la date limite est atteinte, arrêter le compte à rebours et afficher un message
+          if (distance < 0) {
+            clearInterval(timer);
+            countdownElement.innerHTML = "Le sondage est terminé";
+          }
+        }, 1000);
+      }
+
+      // Exemple de date limite du sondage (au format Date)
+      var deadline = new Date("2024-12-31T23:59:59").getTime();
+
+      // Démarrer le compte à rebours pour le sondage 1
+      startCountdown('countdown1', deadline);
+    });
+  </script>
+  <script>// Script pour ouvrir le modal avec le sondage sélectionné
+    function viewSondage(sondage) {
+      // Assurez-vous que le modal contient les données du sondage
+      document.querySelector('.modal-title').innerText = sondage.name;
+      document.querySelector('.modal-body p').innerText = sondage.description;
+
+      // Si vous souhaitez personnaliser davantage, vous pouvez ajouter des options de vote au modal ici
+      const optionsContainer = document.querySelector('.modal-body form');
+      optionsContainer.innerHTML = ''; // Réinitialise les options
+
+      sondage.options.forEach((option, index) => {
+        const optionHTML = `
+        <div class="form-check">
+          <input type="radio" class="form-check-input" id="option${index}" name="voteOption" value="${option}">
+          <label class="form-check-label" for="option${index}">${option}</label>
+        </div>
+      `;
+        optionsContainer.innerHTML += optionHTML;
+      });
+
+      // Met à jour la variable pour les options sélectionnées
+      this.selectedOption = null;
+    }
+
+    // Si vous avez des événements de fermeture personnalisés ou autres manipulations
+    document.querySelectorAll('.btn-close').forEach(button => {
+      button.addEventListener('click', () => {
+        // Actions lors de la fermeture du modal, si nécessaire
+      });
+    });
+  </script>
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script> -->

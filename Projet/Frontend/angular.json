@@ -1,0 +1,161 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "frontEnd": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/front-end",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+              "glob": "**/*",
+              "input": "src/assets",
+              "output": "/assets"
+            },
+            {
+              "glob": "**/*",
+              "input": "src/assets_user",
+              "output": "/assets_user"
+            }
+            ],
+
+
+
+
+            "styles": [
+              "src/dist/css/style.min.css",
+              "src/assets/extra-libs/c3/c3.min.css",
+              "src/assets/libs/chartist/dist/chartist.min.css",
+              "src/assets/extra-libs/jvector/jquery-jvectormap-2.0.2.css"
+
+
+
+
+
+
+
+
+            ],
+            "scripts": [
+              "src/assets/libs/jquery/dist/jquery.min.js",
+              "src/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js",
+              "src/dist/js/app-style-switcher.js",
+              "src/dist/js/feather.min.js",
+              "src/assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js",
+              "src/dist/js/sidebarmenu.js",
+              "src/dist/js/custom.min.js",
+              "src/assets/extra-libs/c3/d3.min.js",
+              "src/assets/extra-libs/c3/c3.min.js",
+              "src/assets/libs/chartist/dist/chartist.min.js",
+              "src/assets/libs/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js",
+              "src/assets/extra-libs/jvector/jquery-jvectormap-2.0.2.min.js",
+              "src/assets/extra-libs/jvector/jquery-jvectormap-world-mill-en.js",
+              "src/dist/js/pages/dashboards/dashboard1.min.js",
+
+              "src/assets_user/js/owl-carousel.js",
+              "src/assets_user/js/animation.js",
+              "src/assets_user/js/imagesloaded.js",
+              "src/assets_user/js/popup.js",
+              "src/assets_user/js/custom.js",
+
+
+              "src/assets/lib/easing/easing.min.js",
+              "src/assets/lib/waypoints/waypoints.min.js",
+              "src/assets/lib/owlcarousel/owl.carousel.min.js",
+              "src/assets/js/main.js"
+
+
+            ],
+
+
+            "server": "src/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "src/server.ts"
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "frontEnd:build:production"
+            },
+            "development": {
+              "buildTarget": "frontEnd:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+
+
+            ],
+            "scripts": [
+
+          ]
+          }
+        }
+      }
+    }
+  }
+}

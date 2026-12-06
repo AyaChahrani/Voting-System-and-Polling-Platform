@@ -1,0 +1,157 @@
+<app-navbaruser></app-navbaruser>
+
+
+
+<div class="main-banner wow fadeIn" id="top" data-wow-duration="1s" data-wow-delay="0.5s">
+  <div class="container">
+
+
+<br><br>
+
+      <!-- Filtres par statut -->
+
+          <!-- ============================================================== -->
+          <!-- Bread crumb and right sidebar toggle -->
+          <div class="container-fluid mt-5">
+              <div class="mb-3">
+
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <br><br>
+      <h2 class="text-center mb-4">Liste des Sondages</h2>
+
+      <!-- Champ de recherche -->
+      <div class="mb-3">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Rechercher un sondage..."
+          [(ngModel)]="searchText"
+          (input)="applyFilters()"
+        />
+      </div>
+
+      <!-- Filtres par statut -->
+      <div class="mb-3">
+        <button
+          class="btn btn-outline-secondary me-2"
+          [ngClass]="{ 'active': filterStatus === 'all' }"
+          (click)="setFilterStatus('all')"
+        >
+          Tous
+        </button>
+        <button
+          class="btn btn-outline-success me-2"
+          [ngClass]="{ 'active': filterStatus === 'active' }"
+          (click)="setFilterStatus('active')"
+        >
+          Actifs
+        </button>
+        <button
+          class="btn btn-outline-danger"
+          [ngClass]="{ 'active': filterStatus === 'expired' }"
+          (click)="setFilterStatus('expired')"
+        >
+          Expirés
+        </button>
+      </div>
+
+      <!-- Liste des sondages filtrés -->
+      <div *ngFor="let sondage of filteredSondages" class="card mb-3 shadow-sm hover-card">
+        <div class="card-body">
+          <span
+            class="badge float-end"
+            [ngClass]="{ 'bg-success': !sondage.isExpired, 'bg-danger': sondage.isExpired }"
+          >
+            {{ sondage.isExpired ? 'Expiré' : 'Actif' }}
+          </span>
+          <h5 class="card-title">{{ sondage.titre }}</h5>
+          <p class="card-text">{{ sondage.description }}</p>
+          <button
+            class="btn btn-primary"
+            (click)="viewSondage(sondage)"
+            data-bs-toggle="modal"
+            data-bs-target="#voteModal"
+            [disabled]="sondage.isExpired"
+          >
+            Vote Now
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal pour les détails du sondage avec les options de vote -->
+      <div class="modal fade" id="voteModal" tabindex="-1" aria-labelledby="voteModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="voteModalLabel">{{ currentSondage?.titre }}</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <p>{{ currentSondage?.description }}</p>
+              <form (ngSubmit)="submitVote()">
+                <div *ngFor="let option of currentSondage?.options; let i = index">
+                  <div class="form-check">
+                    <input
+                      type="radio"
+                      class="form-check-input"
+                      [id]="'option' + i"
+                      [(ngModel)]="selectedOption"
+                      [value]="option"
+                      name="voteOption"
+                      required
+                    />
+                    <label class="form-check-label ms-2" [for]="'option' + i">{{ option.option_name }}</label>
+
+
+                    <!-- <span  *ngIf="!currentSondage.isvote " class="badge bg-info text-dark ms-3">
+                      Votes: {{ option.vote_count || 0 }}
+                    </span> -->
+
+                     <!-- Afficher le nombre de votes uniquement si isvote est false -->
+                     <span *ngIf="!currentSondage.isvote" class="badge bg-info text-dark ms-3">
+                      Votes: {{ option.vote_count || 0 }}
+                    </span>
+                    <span *ngIf="currentSondage.isvote" class="badge bg-warning text-dark ms-3">
+                      Les votes sont masqués.
+                    </span>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-success mt-3" [disabled]="!selectedOption">Voter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="row">
+
+        
+  <div class="col-lg-12">
+
+      
+    <div class="row">
+      <div class="col-lg-6 align-self-center">
+        <div class="left-content show-up header-text wow fadeInLeft" data-wow-duration="1s" data-wow-delay="1s">
+          <div class="row">
+            <div class="col-lg-12">
+             
+            </div>
+            
+          
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="right-image wow fadeInRight" data-wow-duration="1s" data-wow-delay="0.5s">
+          <img style="opacity: 0" src="assets_user/images/slider-dec.png" alt="" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
